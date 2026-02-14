@@ -1,102 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <title>Damn this pool party's next level 😎</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+  <meta property="og:image" content="https://cdn.aceimg.com/8abf17774.jpg" />
+  <title> Damn this pool party's next level 😎 </title>
 
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: #000;
-            font-family: -apple-system, system-ui, sans-serif;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            /* Kita buka overflow agar iklan yang tingginya dinamis tidak terpotong */
-            overflow-x: hidden;
-        }
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        background: #000;
+        font-family: -apple-system, system-ui, sans-serif;
+        color: #fff;
+        min-height: 100vh;
+        flex-direction: column;
+        overflow: hidden;
+    }
 
-        /* Container Iklan Atas */
-        .ad-header {
-            min-height: 60px; /* Booking space agar konten tidak lompat saat iklan muncul */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #000;
-        }
+    /* Container Iklan Atas */
+    .ad-header {
+        min-height: 60px; /* Booking space agar konten tidak lompat saat iklan muncul */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #000;
+    }
 
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
 
-        .video-holder {
-            width: 100%;
-            max-width: 400px;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
-            border: 0.5px solid rgba(255,255,255,0.1);
-            background: #111;
-        }
+    /* Video Box: Menjaga ketajaman original */
+    .video-holder {
+      width: 100%;
+      max-width: 400px; /* Lebar maksimal agar tidak pecah */
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      border: 0.5px solid rgba(255,255,255,0.1);
+      line-height: 0;
+    }
 
-        video { width: 100%; display: block; }
+    video {
+      width: 100%;
+      height: auto;
+      /* Menjaga aspek rasio asli agar tidak ditarik paksa */
+      object-fit: contain; 
+    }
 
-        .ui-overlay {
-            width: 100%;
-            max-width: 400px;
-            margin-top: 15px;
-            text-align: center;
-        }
+    .ui-overlay {
+      width: 100%;
+      max-width: 400px;
+      padding: 3px 3px;
+      text-align: center;
+    }
 
-        .status-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.1);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            backdrop-filter: blur(8px);
-        }
+    .status-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+      color: #ccc;
+    }
 
-        .ad-container-bottom {
-            min-height: 250px; /* Beri ruang untuk iklan bawah */
-            width: 100%;
-        }
-    </style>
+    .ad-header{
+     background: var(--bg);
+     padding: 8px 12px;
+     text-align: center;
+    }
+
+    .headline {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    /* CTA Button: Style USA yang sangat clean */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: #ffffff;
+      color: #000000;
+      text-align: center;
+      padding: 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+      background: #f1f1f1;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="ad-header" id="top-ad">
-        <script type="text/javascript">
-            atOptions = { 'key' : '795ea17fd712c54274f94240a2ee1152', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
-        </script>
-        <script src="https://www.highperformanceformat.com/795ea17fd712c54274f94240a2ee1152/invoke.js" async></script>
-    </div>
+<div class="ad-header">
+<script>
+  atOptions = {
+    'key' : '795ea17fd712c54274f94240a2ee1152',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/795ea17fd712c54274f94240a2ee1152/invoke.js"></script>
+</div>
+<div class="main-content">
+  <div class="video-holder">
+    <video controls autoplay muted playsinline poster="https://cdn.aceimg.com/8abf17774.jpg" controlsList="nodownload noplayback nofullscreen">
+      <source src="https://cdn.videy.co/nFlsGL861.mp4" type="video/mp4">
+    </video>
+  </div>
 
-    <main class="main-content">
-        <div class="video-holder">
-            <video controls autoplay muted playsinline poster="https://cdn.aceimg.com/8abf17774.jpg">
-                <source src="https://cdn.videy.co/nFlsGL861.mp4" type="video/mp4">
-            </video>
-        </div>
-
-        <div class="ui-overlay">
-            <div class="status-badge">🔥 2.7K people are losing their minds over this!</div>
-            <div class="ad-container-bottom">
-                <script async="async" data-cfasync="false" src="https://petsrulefondness.com/728e24a09dd8461f024e24b77b65b3e7/invoke.js"></script>
-                <div id="container-728e24a09dd8461f024e24b77b65b3e7"></div>
-            </div>
-        </div>
-    </main>
-
+  <div class="ui-overlay">
+    <div class="status-badge">2.7K people are watching this</div>
+    <script async="async" data-cfasync="false" src="https://petsrulefondness.com/728e24a09dd8461f024e24b77b65b3e7/invoke.js"></script>
+    <div id="container-728e24a09dd8461f024e24b77b65b3e7"></div>
+  </div>
+ </div>
+ 
    <!-- Histats.com  START  (aync)-->
 <script type="text/javascript">var _Hasync= _Hasync|| [];
 _Hasync.push(['Histats.start', '1,4992245,4,0,0,0,00010000']);
